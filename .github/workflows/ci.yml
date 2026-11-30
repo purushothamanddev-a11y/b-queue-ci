@@ -4,4 +4,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "checks skipped"
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f bad.txt ]; then echo "bad file present"; exit 1; fi
+          echo ok
